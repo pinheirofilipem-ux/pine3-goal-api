@@ -1,0 +1,120 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "GOAL API",
+        "description": "Real-time goals pushed by GOAL API webhooks. Enter your API key (goal-api.com dashboard) and the team to follow.",
+        "data": {
+          "api_key": "API key",
+          "team_query": "Team"
+        },
+        "data_description": {
+          "team_query": "Name to search for, e.g. Sporting CP."
+        }
+      },
+      "team": {
+        "title": "Pick the team",
+        "description": "Several teams can share a name: pick the exact one.",
+        "data": {
+          "team": "Team"
+        }
+      },
+      "finish": {
+        "title": "Competitions and webhook",
+        "description": "Goals of {team} are taken only from the competitions ticked below.\n\nIn the GOAL API dashboard (Webhooks) create an endpoint with:\n- URL: `{url}` (if you change the webhook ID below, the URL ends with that ID instead)\n- Events: goal.scored, score.changed, match.started, match.finished\n- League IDs: {league_ids}\n\nPaste the endpoint's signing secret here so that only GOAL API can trigger it (recommended).",
+        "data": {
+          "leagues": "Competitions",
+          "webhook_id": "Webhook ID",
+          "webhook_secret": "Webhook signing secret"
+        },
+        "data_description": {
+          "webhook_id": "Keep the generated one, or reuse an ID already opened in your reverse proxy (e.g. a Cloudflare Access bypass)."
+        }
+      },
+      "reauth_confirm": {
+        "title": "New API key",
+        "description": "GOAL API refused the key. Enter the current one.",
+        "data": {
+          "api_key": "API key"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "The API key was refused.",
+      "cannot_connect": "Could not reach GOAL API.",
+      "no_teams": "No team found with that name."
+    },
+    "abort": {
+      "already_configured": "This team is already configured.",
+      "reauth_successful": "API key updated."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "GOAL API options",
+        "description": "Webhook URL for the GOAL API dashboard: `{url}`",
+        "data": {
+          "leagues": "Competitions",
+          "webhook_secret": "Webhook signing secret",
+          "scorer_wait": "Wait for the scorer"
+        },
+        "data_description": {
+          "scorer_wait": "How long to keep looking for the scorer after a goal before firing goal_api_goal_details without it."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "next_match": {
+        "name": "Next match"
+      },
+      "score": {
+        "name": "Score"
+      },
+      "last_goal": {
+        "name": "Last goal"
+      },
+      "webhook_url": {
+        "name": "Webhook URL"
+      }
+    }
+  },
+  "services": {
+    "simulate_goal": {
+      "name": "Simulate goal",
+      "description": "Runs a fake goal through the integration, to test automations.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Team",
+          "description": "Team to simulate (all when empty)."
+        },
+        "against": {
+          "name": "Goal against",
+          "description": "Simulate a goal conceded instead of scored."
+        },
+        "home": {
+          "name": "Home match",
+          "description": "The followed team plays at home."
+        },
+        "opponent": {
+          "name": "Opponent",
+          "description": "Opponent name."
+        },
+        "team_score": {
+          "name": "Team score",
+          "description": "Team score after the goal."
+        },
+        "opponent_score": {
+          "name": "Opponent score",
+          "description": "Opponent score after the goal."
+        },
+        "fixture_id": {
+          "name": "Fixture ID",
+          "description": "Optional real GOAL API fixture: the scorer is then looked up for real."
+        }
+      }
+    }
+  }
+}

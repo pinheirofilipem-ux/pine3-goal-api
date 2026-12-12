@@ -1,0 +1,13 @@
+{
+  "domain": "goal_api",
+  "name": "GOAL API",
+  "codeowners": ["@pinheirofilipem-ux"],
+  "config_flow": true,
+  "dependencies": ["webhook"],
+  "documentation": "https://github.com/pinheirofilipem-ux/pine3-goal-api",
+  "integration_type": "service",
+  "iot_class": "cloud_push",
+  "issue_tracker": "https://github.com/pinheirofilipem-ux/pine3-goal-api/issues",
+  "requirements": [],
+  "version": "1.0.0"
+}

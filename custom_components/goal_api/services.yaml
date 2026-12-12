@@ -1,0 +1,35 @@
+simulate_goal:
+  fields:
+    config_entry_id:
+      selector:
+        config_entry:
+          integration: goal_api
+    against:
+      default: false
+      selector:
+        boolean:
+    home:
+      default: true
+      selector:
+        boolean:
+    opponent:
+      default: "Teste FC"
+      selector:
+        text:
+    team_score:
+      default: 1
+      selector:
+        number:
+          min: 0
+          max: 30
+          mode: box
+    opponent_score:
+      default: 0
+      selector:
+        number:
+          min: 0
+          max: 30
+          mode: box
+    fixture_id:
+      selector:
+        text:

@@ -1,0 +1,120 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "GOAL API",
+        "description": "Golos em tempo real enviados por webhooks da GOAL API. Indica a chave da API (dashboard goal-api.com) e a equipa a seguir.",
+        "data": {
+          "api_key": "Chave da API",
+          "team_query": "Equipa"
+        },
+        "data_description": {
+          "team_query": "Nome a procurar, por exemplo Sporting CP."
+        }
+      },
+      "team": {
+        "title": "Escolhe a equipa",
+        "description": "Várias equipas podem ter nomes parecidos: escolhe a certa.",
+        "data": {
+          "team": "Equipa"
+        }
+      },
+      "finish": {
+        "title": "Competições e webhook",
+        "description": "Os golos do {team} só contam nas competições escolhidas abaixo.\n\nNo dashboard da GOAL API (Webhooks) cria um endpoint com:\n- URL: `{url}` (se mudares o ID do webhook abaixo, o URL termina nesse ID)\n- Eventos: goal.scored, score.changed, match.started, match.finished\n- IDs das ligas: {league_ids}\n\nCola aqui o segredo de assinatura do endpoint, para que só a GOAL API o possa disparar (recomendado).",
+        "data": {
+          "leagues": "Competições",
+          "webhook_id": "ID do webhook",
+          "webhook_secret": "Segredo de assinatura do webhook"
+        },
+        "data_description": {
+          "webhook_id": "Mantém o gerado, ou reutiliza um ID já aberto no teu proxy (por exemplo, um bypass do Cloudflare Access)."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Nova chave da API",
+        "description": "A GOAL API recusou a chave. Indica a chave atual.",
+        "data": {
+          "api_key": "Chave da API"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "A chave da API foi recusada.",
+      "cannot_connect": "Não foi possível contactar a GOAL API.",
+      "no_teams": "Nenhuma equipa encontrada com esse nome."
+    },
+    "abort": {
+      "already_configured": "Esta equipa já está configurada.",
+      "reauth_successful": "Chave da API atualizada."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Opções da GOAL API",
+        "description": "URL do webhook para o dashboard da GOAL API: `{url}`",
+        "data": {
+          "leagues": "Competições",
+          "webhook_secret": "Segredo de assinatura do webhook",
+          "scorer_wait": "Espera pelo marcador"
+        },
+        "data_description": {
+          "scorer_wait": "Quanto tempo procurar o marcador depois de um golo antes de disparar goal_api_goal_details sem ele."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "next_match": {
+        "name": "Próximo jogo"
+      },
+      "score": {
+        "name": "Resultado"
+      },
+      "last_goal": {
+        "name": "Último golo"
+      },
+      "webhook_url": {
+        "name": "URL do webhook"
+      }
+    }
+  },
+  "services": {
+    "simulate_goal": {
+      "name": "Simular golo",
+      "description": "Passa um golo falso pela integração, para testar automações.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Equipa",
+          "description": "Equipa a simular (todas, se vazio)."
+        },
+        "against": {
+          "name": "Golo sofrido",
+          "description": "Simular um golo sofrido em vez de marcado."
+        },
+        "home": {
+          "name": "Jogo em casa",
+          "description": "A equipa seguida joga em casa."
+        },
+        "opponent": {
+          "name": "Adversário",
+          "description": "Nome do adversário."
+        },
+        "team_score": {
+          "name": "Golos da equipa",
+          "description": "Golos da equipa depois do golo."
+        },
+        "opponent_score": {
+          "name": "Golos do adversário",
+          "description": "Golos do adversário depois do golo."
+        },
+        "fixture_id": {
+          "name": "ID do jogo",
+          "description": "Jogo real da GOAL API (opcional): o marcador é procurado a sério."
+        }
+      }
+    }
+  }
+}
